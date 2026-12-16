@@ -5,11 +5,16 @@ build-backend = "hatchling.build"
 [project]
 name = "cloudsync-lab"
 version = "0.1.0"
-description = "Experimental read-only Google Drive cache and transport benchmark"
+description = "Download and cache Google Drive files and Workspace exports"
+readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = ["httpx[http2]>=0.27,<1", "google-auth-oauthlib>=1.2,<2", "filelock>=3.16,<4", "psutil>=6,<8"]
+
+[project.urls]
+Repository = "https://github.com/omkargadute/cloudsync-lab"
+Issues = "https://github.com/omkargadute/cloudsync-lab/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.9,<1", "build>=1,<2"]
@@ -19,6 +24,9 @@ cloudsync-lab = "cloudsync_lab.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cloudsync_lab"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "pyproject.toml", "LICENSE", "README.md", "COMMANDS.md", "PUBLIC_ACCESS.md", "STAGE2_TESTING.md", "TESTING_GUIDE.md", "URL_SUPPORT.md"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
