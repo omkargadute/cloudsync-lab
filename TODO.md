@@ -15,4 +15,4 @@
 - Add optional orphan collection and capacity limits; currently retain orphan/old objects.
 - Test expired auth, disk-full, hard process termination, retry exhaustion and Windows locking.
 - Harden credential storage and publication requirements before distributing to users.
-- Add CI, static type checking, license and release automation before public release.
+- Add CI, static type checking and release automation before public release.

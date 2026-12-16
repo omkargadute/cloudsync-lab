@@ -13,6 +13,8 @@ smoke test and provides limited evidence about performance at scale.
 
 The project is an MVP and requires Python 3.11 or newer. Install it from source.
 
+CloudSync Lab is licensed under the [Apache License 2.0](LICENSE).
+
 ## Roadmap
 
 1. Make cache management suitable for repeat backend runs with disk limits, safe
