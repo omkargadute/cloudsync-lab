@@ -70,7 +70,7 @@ The editable installation uses this project's source files. The `dev` extra inst
 Verify installation:
 
 ```powershell
-.\.venv\Scripts\python -m pip show cloudsync-lab-mvp
+.\.venv\Scripts\python -m pip show cloudsync-lab
 .\.venv\Scripts\cloudsync-lab --help
 .\.venv\Scripts\python -m pytest -q
 ```

@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "cloudsync-lab-mvp"
+name = "cloudsync-lab"
 version = "0.1.0"
 description = "Experimental read-only Google Drive cache and transport benchmark"
 requires-python = ">=3.11"

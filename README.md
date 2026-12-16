@@ -1,4 +1,4 @@
-# CloudSync Lab MVP
+# CloudSync Lab
 
 CloudSync Lab is a Python library and CLI that downloads Google Drive files,
 folders, and Google Workspace exports into a local cache. It supports public Drive
