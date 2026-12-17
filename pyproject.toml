@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cloudsync-lab"
-version = "0.1.0"
-description = "Download and cache Google Drive files and Workspace exports"
+version = "0.1.1"
+description = "Download and cache Google Drive files for indexing pipelines, with a LangChain example"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -15,6 +15,7 @@ dependencies = ["httpx[http2]>=0.27,<1", "google-auth-oauthlib>=1.2,<2", "filelo
 [project.urls]
 Repository = "https://github.com/omkargadute/cloudsync-lab"
 Issues = "https://github.com/omkargadute/cloudsync-lab/issues"
+"LangChain Example" = "https://github.com/omkargadute/cloudsync-lab/tree/main/examples/langchain"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.9,<1", "build>=1,<2"]
@@ -26,7 +27,7 @@ cloudsync-lab = "cloudsync_lab.cli:main"
 packages = ["src/cloudsync_lab"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "pyproject.toml", "LICENSE", "README.md", "COMMANDS.md", "PUBLIC_ACCESS.md", "STAGE2_TESTING.md", "TESTING_GUIDE.md", "URL_SUPPORT.md"]
+only-include = ["src", "tests", "examples/langchain", "pyproject.toml", "LICENSE", "README.md", "COMMANDS.md", "PUBLIC_ACCESS.md", "STAGE2_TESTING.md", "TESTING_GUIDE.md", "URL_SUPPORT.md"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

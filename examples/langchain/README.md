@@ -30,7 +30,7 @@ Run both commands again with the same cache to demonstrate a warm sync. CloudSyn
 
 Use `load_documents(report, source_scope=..., sync_cwd=...)` from [index_drive.py](index_drive.py) as the bridge into your existing LangChain splitter, embeddings, and vector store. Keep `source_scope` stable for a given connection. Each `Document` includes a stable `source_key` derived from the scope, file ID, and export representation, plus a `content_sha256` of the cached bytes.
 
-For a persistent index, compare the hash with your last successfully indexed hash for that source key. When it changes, replace the previous chunks using the IDs your index recorded. Save the new hash after the index update succeeds. Both `download` and `skip` rows are candidates because a file can already be cached before it is indexed. The sample rejects reports with sync failures and rebuilds its own in-memory index on every run. Drive deletion tracking and access controls belong to the integrating application in CloudSync Lab 0.1.0.
+For a persistent index, compare the hash with your last successfully indexed hash for that source key. When it changes, replace the previous chunks using the IDs your index recorded. Save the new hash after the index update succeeds. Both `download` and `skip` rows are candidates because a file can already be cached before it is indexed. The sample rejects reports with sync failures and rebuilds its own in-memory index on every run. The integrating application handles Drive deletion tracking and access controls.
 
 ## Share the demo
 

@@ -11,12 +11,33 @@ benchmark command compares HTTP/1.1 and HTTP/2 on fresh and warm caches. Live te
 confirmed HTTP/2 negotiation and cache reuse. The initial two-file benchmark is a
 smoke test and provides limited evidence about performance at scale.
 
-The project is an MVP and requires Python 3.11 or newer. Install it from source.
+## Install
 
-CloudSync Lab is licensed under the [Apache License 2.0](LICENSE).
+CloudSync Lab requires Python 3.11 or newer.
 
-Try the [LangChain indexing demo](https://github.com/omkargadute/cloudsync-lab/tree/main/examples/langchain)
-with a sample file offline or connect it to your own Drive source.
+```bash
+python -m pip install cloudsync-lab
+```
+
+## Index Google Drive files with LangChain
+
+Use `cloudsync-lab sync` to download a Drive file or folder and write a JSON report.
+The [LangChain example](https://github.com/omkargadute/cloudsync-lab/tree/main/examples/langchain)
+turns the cached text files into LangChain documents with stable source IDs and content
+hashes. Plug those documents into the splitter, embeddings, and vector store you already use.
+
+Try the included fictional support guide from a checkout of this repository:
+
+```bash
+python -m pip install -r examples/langchain/requirements.txt
+python examples/langchain/index_drive.py --sample
+```
+
+The offline demo retrieves the 30-day returns policy and runs without Google credentials
+or a model API key. Follow the [Drive walkthrough](https://github.com/omkargadute/cloudsync-lab/tree/main/examples/langchain#use-a-real-drive-source)
+to index your own files with the same loader.
+
+CloudSync Lab is licensed under the [Apache License 2.0](https://github.com/omkargadute/cloudsync-lab/blob/main/LICENSE).
 
 ## Roadmap
 
@@ -30,16 +51,16 @@ with a sample file offline or connect it to your own Drive source.
    Evaluate additional storage providers once the Drive connector is stable.
 
 `sync --url` supports folders, individual files, Docs, Sheets, Slides, Drawings,
-legacy open/download links and basic native export links. See [URL_SUPPORT.md](URL_SUPPORT.md)
+legacy open/download links and basic native export links. See [URL_SUPPORT.md](https://github.com/omkargadute/cloudsync-lab/blob/main/URL_SUPPORT.md)
 for patterns, export choices, and live test examples. Metadata determines the operation.
 
 Stage 2 supports published content and explicit Sheets selections through a separate
-anonymous web provider. See [STAGE2_TESTING.md](STAGE2_TESTING.md). Unlike Drive API
+anonymous web provider. See [STAGE2_TESTING.md](https://github.com/omkargadute/cloudsync-lab/blob/main/STAGE2_TESTING.md). Unlike Drive API
 objects, these representations are re-downloaded each run because no remote revision
 marker is used.
 
 For public folders with your backend's API key and no end-user OAuth, see
-[PUBLIC_ACCESS.md](PUBLIC_ACCESS.md). Pass `--access public`; existing commands default
+[PUBLIC_ACCESS.md](https://github.com/omkargadute/cloudsync-lab/blob/main/PUBLIC_ACCESS.md). Pass `--access public`; existing commands default
 to OAuth for compatibility.
 
 ## Install and validate on Windows PowerShell

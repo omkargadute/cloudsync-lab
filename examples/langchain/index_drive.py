@@ -1,4 +1,4 @@
-"""Index text files from a CloudSync Lab 0.1.0 report with LangChain."""
+"""Index text files from a CloudSync Lab sync report with LangChain."""
 
 import argparse
 import hashlib
