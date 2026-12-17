@@ -1,0 +1,4 @@
+cloudsync-lab==0.1.0
+langchain-core>=1,<2
+langchain-text-splitters>=1,<2
+scikit-learn>=1.5,<2
